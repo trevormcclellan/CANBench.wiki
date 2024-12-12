@@ -7,7 +7,7 @@ What is the CAN Bus? How are messages structured?
 Setting up the CANBench Hardware
 
 # [Software Setup](https://github.com/trevormcclellan/CAN-Testbed/wiki/Software-Setup)
-Setting up the CANBed Software
+Setting up the CANBench Software
 
 # [Running the Testbed](https://github.com/trevormcclellan/CAN-Testbed/wiki/Running-the-Testbed)
 How to use the testbed, what is its functionality?
