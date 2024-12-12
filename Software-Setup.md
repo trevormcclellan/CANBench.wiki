@@ -1,1 +1,53 @@
-//
+# Software Structure
+There are two main pieces of software needed to run the CANBench testbed: the code that runs on the CANBed RP2040 development boards, and the user interface which is a web dashboard. The CANBed RP2040 development boards are programmed through the Arduino IDE.
+
+# Step 1: Clone the Repository
+```bash
+git clone https://github.com/trevormcclellan/CAN-Testbed
+cd CAN-Testbed
+```
+
+# Step 2: Install the Arduino IDE and Libraries
+1. Follow the instructions from the CANBed RP2040 Documentation in the "Getting Started with Arduino IDE" section [here](https://docs.longan-labs.cc/1030018/#getting-started-with-arduino-ide).
+2. Find the `sender.ino` file from the `rp2040` directory of this repository and open it in the Arduino IDE.
+3. Click Tools -> Manage Libraries in the top bar of the Arduino IDE.
+4. Search for and install the `ArduinoJson` library by Benoit Blanchon.
+
+![arduinojson](https://github.com/user-attachments/assets/399ca040-3419-4641-9d89-6b38b07e533e)
+
+5. Search for the `mcp_canbus` library by Longan Labs. You should have installed this library from a zip file in number 1 of this step. If the library is missing, refer to the instructions [here](https://docs.longan-labs.cc/1030018/#download-the-install-the-library).
+6. Select Tools -> Board -> Longan RP2040 Boards -> CANBed 2040. If you do not see this option, ensure that you have done number 1 of this step.
+
+![select_board](https://github.com/user-attachments/assets/87b478f0-3e0e-4154-b9dd-7e7c7eea77eb)
+
+# Step 3: Flash the Sender Boards with the CANBench Firmware
+1. Choose one board to be the main "sender"
+> Note: As there is no concept of "senders" and "receivers" in the CAN bus, one board will act as the main sender to replay the CAN traffic. The other boards will act as receivers or attackers.
+2. Make sure this board is connected to the USB hub, the power for that port is on, and the USB hub is connected to the computer. 
+3. Determine which port the board is connected to. If you only have one device connected, you will likely see only one port. Select the serial port that the board is connected to.
+> Note: You may want to turn off or disconnect the other boards to determine the port
+
+![select_port](https://github.com/user-attachments/assets/78842718-39cb-4e2e-bc05-e28d6e69a604)
+
+4. Click the "Upload" arrow in the top bar
+> Note: It will take a few seconds for the code to compile and upload. You should see the blue LED on the CANBed board flash 6 times when it has booted.
+
+![upload](https://github.com/user-attachments/assets/92196fb1-fa42-4d33-adcd-3131a043d8a6)
+
+# Step 4: Flash the Other Boards with the CANBench Firmware
+1. Open the `CANBed.ino` file found in the `rp2040` directory of this repository.
+2. Make sure the board is set to CANBed 2040 (See Step 2: Install the Arduino IDE and Libraries, instruction #6)
+3. Select the port of the board you are flashing
+> Note: It may be helpful to connect one board at a time to ensure that you have selected the correct port.
+4. Upload the code and wait for the blue LED to flash
+5. Disconnect or power off the board and connect the next board
+6. Change the port to the next board's port
+7. Repeat instructions 4-6 for the rest of the boards
+
+# Step 5: Set up the Web Dashboard
+1. Install Node.js and npm if you don't already have them installed. Follow the instructions [here](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
+2. Open a terminal and change directory to the cloned `CAN-Testbed` repository
+3. Change directory to `CAN-Frontend` (`cd CAN-Frontend`)
+4. Run `npm install` to install all the required packages
+5. Run `npm run dev` to start the web dashboard
+6. The dashboard can now be accessed at http://localhost:5173/
