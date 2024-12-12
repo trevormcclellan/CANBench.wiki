@@ -16,12 +16,16 @@ The CANBed Development boards come with several components that can be soldered 
 1. Slide the screw terminal into the 4 holes on the edge of the board as shown. 
 2. Solder all 4 pins to the board. Do this for all 10 boards. 
 > Note: These will be used to connect all the boards to the CAN bus.
+
+<img src=https://github.com/user-attachments/assets/25cd4cd7-e6e8-4f4d-a710-ba110b2bb98f width="500">
+
 ## Attaching the 120Ω Terminal Resistor Switch
 > You only need to do this on two boards.
 1. Slide the switch into the 6 holes in the corner of the board as shown. 
 2. Solder all 6 pins to the board. 
 3. Slide the switch toward the edge of the board to enable the 120Ω terminal resistor. 
 > Note: CAN bus uses a 120Ω terminal resistor at each end to ensure signal integrity and proper operation of the network.
+<img src=https://github.com/user-attachments/assets/bfe75aa5-94f2-4fa4-b05c-62f661d8a3cf width="500">
 
 # Connecting the Boards
 1. Open the screw terminals marked CANH and CANL on each board. These are the CAN High and CAN Low connections. 
@@ -31,6 +35,7 @@ The CANBed Development boards come with several components that can be soldered 
 4. Connect a Micro USB cable from each board to the USB hub
 5. Plug in the USB Hub's power adapter
 6. Connect the USB Hub's USB cable to your computer
+<img src=https://github.com/user-attachments/assets/4544ff89-c68f-46da-9af9-2a347893f972 width="700">
 
 # (Optional) Board Holder
 You can create a holder to neatly arrange all the boards. A 10-board holder was designed and 3D Printed for the development of the testbed. This holder can be downloaded [here](https://github.com/trevormcclellan/CAN-Testbed/blob/main/CANBench_holder.stl).
