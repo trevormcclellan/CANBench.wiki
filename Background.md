@@ -24,6 +24,21 @@ The CAN ID plays a critical role in message arbitration and identification:
 * **Functionality**: IDs often correspond to specific functions or systems (e.g., engine RPM or door status).
 * **No Security**: IDs are not encrypted, so attackers can spoof critical messages if they understand the ID mapping.
 
+# CAN Bus ID Filters
+CAN bus ID filters are used to manage which messages are processed by a node and which are ignored. Filters enhance efficiency and security by reducing the computational load on nodes and limiting the scope of potentially malicious or irrelevant traffic.
+
+## **How CAN ID Filters Work**
+* **Acceptance Filters**: Each node on the CAN bus can be configured to only process messages with specific CAN IDs or ID ranges. Messages outside these filters are ignored.
+* **Hardware Implementation**: Many CAN controllers implement filtering at the hardware level for efficiency, discarding non-matching messages before they reach the CPU.
+
+## **Benefits of CAN ID Filters**
+* **Performance Optimization**: Reduces the processing load on a node by ignoring irrelevant messages.
+* **Improved Security**: Filters can limit a node’s exposure to spoofed or malicious messages by ignoring IDs not relevant to its function.
+
+## **Limitations**
+* **Static Configuration**: Filters are typically set during initialization and are not adaptive to dynamic threats.
+* **Lack of Authentication**: Filters do not verify the authenticity of messages with allowed IDs, leaving the system vulnerable to ID spoofing.
+
 # Interpreting a Line from a `candump` File
 A `candump` file contains raw CAN traffic logs, often in the format:
 ```
