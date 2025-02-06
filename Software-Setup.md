@@ -29,6 +29,7 @@ cd CAN-Testbed
 2. Make sure the board is set to CANBed 2040 (See Step 2: Install the Arduino IDE and Libraries, instruction #6)
 3. Select the port of the board you are flashing
 > Note: It may be helpful to connect one board at a time to ensure that you have selected the correct port.
+> Note: Make sure no other program is using the Serial Port (including the web dashboard) or the upload will fail. If you are using the web dashboard, close the tab before reflashing.
 
 ![select_port](https://github.com/user-attachments/assets/73c5d4a7-4bb9-4e5f-8d3e-9409418527ed)
 
