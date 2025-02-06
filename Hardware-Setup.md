@@ -14,7 +14,7 @@ The USB cables and hub that were used in the development of this testbed are lin
 5. There are two main firmware options written for CANable hardware, `slcan` and `candleLight`. This project uses the `candleLight` firmware.
 
 # Preparing the Boards
-The CANBed Development boards come with several components that can be soldered on, including a D-Sub Connector, a 4-pin screw terminal, headers for the GPIO and SPI pins, connectors for the I2C and UART pins, and a switch for the 120Ω terminal resistor. The only component that is required for all 9 boards is the 4-pin screw terminal. At least one of the boards will need the switch for the 120Ω terminal resistor (these will be the last board in the loop). If you would like to use the GPIO pins to connect to external sensors or components, you may want to attach the GPIO headers.
+The CANBed Development boards come with several components that can be soldered on, including a D-Sub Connector, a 4-pin screw terminal, headers for the GPIO and SPI pins, connectors for the I2C and UART pins, and a switch for the 120Ω terminal resistor. The only component that is required for all 9 boards is the 4-pin screw terminal. At least one of the boards will need the switch for the 120Ω terminal resistor (this will be the last board in the loop). If you would like to use the GPIO pins to connect to external sensors or components, you may want to attach the GPIO headers.
 ## Attaching the 4-pin Screw Terminal
 1. Slide the screw terminal into the 4 holes on the edge of the board as shown. 
 2. Solder all 4 pins to the board. Do this for all 9 boards. 
