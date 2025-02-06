@@ -1,9 +1,9 @@
-# My menu
-* [Home][home]
-* [Background][background]
-* [Hardware Setup][hardware]
-* [Software Setup][software]
-* [Running thee Testbed][running]
+# Table of Contents
+## [Home][home] <br>
+## [Background][background] <br>
+## [Hardware Setup][hardware] <br>
+## [Software Setup][software] <br>
+## [Running the Testbed][running] <br>
 
 [home]: https://github.com/trevormcclellan/CAN-Testbed/wiki
 [background]: https://github.com/trevormcclellan/CAN-Testbed/wiki/Background
