@@ -9,7 +9,7 @@ cd CAN-Testbed
 
 # Step 2: Install the Arduino IDE and Libraries
 1. Follow the instructions from the CANBed RP2040 Documentation in the "Getting Started with Arduino IDE" section [here](https://docs.longan-labs.cc/1030018/#getting-started-with-arduino-ide).
-2. Find the `sender.ino` file from the `rp2040` directory of this repository and open it in the Arduino IDE.
+2. Find the `CANBed.ino` file from the `rp2040` directory of this repository and open it in the Arduino IDE.
 3. Click Tools -> Manage Libraries in the top bar of the Arduino IDE.
 4. Search for and install the `ArduinoJson` library by Benoit Blanchon.
 
@@ -25,9 +25,8 @@ cd CAN-Testbed
 ![select_board](https://github.com/user-attachments/assets/87b478f0-3e0e-4154-b9dd-7e7c7eea77eb)
 
 # Step 3: Flash the Boards with the CANBench Firmware
-1. Open the `CANBed.ino` file found in the `rp2040` directory of this repository.
-2. Make sure the board is set to CANBed 2040 (See Step 2: Install the Arduino IDE and Libraries, instruction #6)
-3. Select the port of the board you are flashing
+1. Make sure the board is set to CANBed 2040 (See Step 2: Install the Arduino IDE and Libraries, instruction #6)
+2. Select the port of the board you are flashing
 > Note: It may be helpful to connect one board at a time to ensure that you have selected the correct port.
 
 > Note: Make sure no other program is using the Serial Port (including the web dashboard) or the upload will fail. If you are using the web dashboard, close the tab before reflashing.
