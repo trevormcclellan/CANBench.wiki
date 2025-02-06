@@ -1,5 +1,5 @@
 # Software Structure
-There are two main pieces of software needed to run the CANBench testbed: the code that runs on the CANBed RP2040 development boards, and the user interface which is a web dashboard. The CANBed RP2040 development boards are programmed through the Arduino IDE.
+Two main pieces of software are needed to run the CANBench testbed: the code that runs on the CANBed RP2040 development boards, and the user interface which is a web dashboard. The CANBed RP2040 development boards are programmed through the Arduino IDE. The following instructions are for Debian-Based Linux distrobutions.
 
 # Step 1: Clone the Repository
 ```bash
@@ -15,17 +15,20 @@ cd CAN-Testbed
 
 ![arduinojson](https://github.com/user-attachments/assets/399ca040-3419-4641-9d89-6b38b07e533e)
 
-5. Search for the `mcp_canbus` library by Longan Labs. You should have installed this library from a zip file in number 1 of this step. If the library is missing, refer to the instructions [here](https://docs.longan-labs.cc/1030018/#download-the-install-the-library).
-6. Select Tools -> Board -> Longan RP2040 Boards -> CANBed 2040. If you do not see this option, ensure that you have done number 1 of this step.
+5. Search for and install the `ArduinoQueue` library by Einar Arnason
+
+![arduinoqueue](https://github.com/user-attachments/assets/916d474e-07bc-4ccc-81da-85e482aa9ed5)
+
+6. Search for the `mcp_canbus` library by Longan Labs. You should have installed this library from a zip file in number 1 of this step. If the library is missing, refer to the instructions [here](https://docs.longan-labs.cc/1030018/#download-the-install-the-library).
+7. Select Tools -> Board -> Longan RP2040 Boards -> CANBed 2040. If you do not see this option, ensure that you have done number 1 of this step.
 
 ![select_board](https://github.com/user-attachments/assets/87b478f0-3e0e-4154-b9dd-7e7c7eea77eb)
 
-# Step 3: Flash the Sender Boards with the CANBench Firmware
-1. Choose one board to be the main "sender"
-> Note: As there is no concept of "senders" and "receivers" in the CAN bus, one board will act as the main sender to replay the CAN traffic. The other boards will act as receivers or attackers.
-2. Make sure this board is connected to the USB hub, the power for that port is on, and the USB hub is connected to the computer. 
-3. Determine which port the board is connected to. If you only have one device connected, you will likely see only one port. Select the serial port that the board is connected to.
-> Note: You may want to turn off or disconnect the other boards to determine the port
+# Step 3: Flash the Boards with the CANBench Firmware
+1. Open the `CANBed.ino` file found in the `rp2040` directory of this repository.
+2. Make sure the board is set to CANBed 2040 (See Step 2: Install the Arduino IDE and Libraries, instruction #6)
+3. Select the port of the board you are flashing
+> Note: It may be helpful to connect one board at a time to ensure that you have selected the correct port.
 
 ![select_port](https://github.com/user-attachments/assets/78842718-39cb-4e2e-bc05-e28d6e69a604)
 
@@ -34,15 +37,17 @@ cd CAN-Testbed
 
 ![upload](https://github.com/user-attachments/assets/92196fb1-fa42-4d33-adcd-3131a043d8a6)
 
-# Step 4: Flash the Other Boards with the CANBench Firmware
-1. Open the `CANBed.ino` file found in the `rp2040` directory of this repository.
-2. Make sure the board is set to CANBed 2040 (See Step 2: Install the Arduino IDE and Libraries, instruction #6)
-3. Select the port of the board you are flashing
-> Note: It may be helpful to connect one board at a time to ensure that you have selected the correct port.
-4. Upload the code and wait for the blue LED to flash
 5. Disconnect or power off the board and connect the next board
 6. Change the port to the next board's port
 7. Repeat instructions 4-6 for the rest of the boards
+
+# Step 4: Set up the Web Backend
+1. Install python3 if you don't already have it installed
+2. Open a terminal and change directory to the cloned `CAN-Testbed` repository
+3. Change directory to `Backend` (`cd Backend`)
+4. Run `pip install -r requirements.txt` to install the required packages
+5. Run `sudo python3 backend.py`
+> Note: It is necessary to run the backend with `sudo` to give the application permission to configure the CANable adapter.
 
 # Step 5: Set up the Web Dashboard
 1. Install Node.js and npm if you don't already have them installed. Follow the instructions [here](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
