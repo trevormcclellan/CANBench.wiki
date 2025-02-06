@@ -1,6 +1,6 @@
 Welcome to the CAN-Testbed wiki!
 
-# [Background](https://github.com/trevormcclellan/CAN-Testbed/wiki/Background)
+## [Background](https://github.com/trevormcclellan/CAN-Testbed/wiki/Background)
 What is the CAN Bus? How are messages structured?
 
 # [Hardware Setup](https://github.com/trevormcclellan/CAN-Testbed/wiki/Hardware-Setup)
