@@ -54,12 +54,11 @@ If you are connecting a real component to the testbed, it will likely transmit C
 2. You may want to save presets of IDs to ignore for different components. Enter a name for the set (eg. Instrument Cluster) and save. This set can now be recalled in the future by clicking on the "Instrument Cluster" button.
 3. Click "Upload". These IDs will now be ignored by all the boards.
 
-# Testing an Attack
+# Testing an Attack (Message Injection)
 1. Choose one of the boards to be the "attacker"
-2. Click the "Configure Attack" button under that board
-3. Select an attack type (Currently only "replay")
-4. Set the attack parameters. For a replay attack, they are the message to replay, the number of times to repeat that message, the interval to replay the messages, and the start time. The message is in ID#DATA format, like a message is represented in the candump log. Repeat is the number of times that message will be replayed. The interval is the amount of time in between replays if the repeat is greater than 1. The start time is the amount of time to wait after the first CAN message is received before replaying the message.
-5. Click the "Configure" button. You should see some output in that board's console confirming the configuration.
+2. Click the "Configure Injection" button under that board
+3. Set the message injection parameters. These are the message to inject, the number of times to repeat that message, the interval between retransmissions, and the start time. The message is in ID#DATA format, like a message is represented in the candump log. Repeat is the number of times that message will be replayed. The interval is the amount of time in between replays if the repeat is greater than 1. The start time is the amount of time to wait after the first CAN message is received before injecting the message(s).
+4. Click the "Configure" button. You should see some output in that board's console confirming the configuration.
 
 ![replay_conf](https://github.com/user-attachments/assets/f422baa7-92d8-4ca0-a3d0-2eccea8840aa)
 
