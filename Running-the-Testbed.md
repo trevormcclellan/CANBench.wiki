@@ -10,7 +10,7 @@ Once you have completed the hardware and software setup, you can start using the
 
 6. A window will pop up asking which serial port you would like to connect. The port will most likely be named "PicoArduino". If you only have one board connected, there will only be one option with this name. Select the port of the board and click "Connect".
 
-![ports](https://github.com/user-attachments/assets/59cbcdf1-b48a-45ab-8731-e1fb4dd5f5aa)
+![ports](https://github.com/user-attachments/assets/8da7a0cd-84d6-4e01-856f-a2ac5ea711d3)
 
 7. The board is now added. 
 > Note: You can click the "Identify" button for any of the connected ports. This will blink the LED 6 times to indicate which board corresponds to that port.
@@ -18,13 +18,13 @@ Once you have completed the hardware and software setup, you can start using the
 8. Connect and add the remaining boards one at a time. You do not have to disconnect or power off boards once added. Previously added ports will show up as "Paired". When you go to add the next board, select the port that does not say "Paired". Give each board a unique name.
 > Note: The names are for your reference only. You can name the boards whatever you like.
 
-![second](https://github.com/user-attachments/assets/9541d6c9-b3dd-4c6c-9e1f-a544081817e7)
+![second](https://github.com/user-attachments/assets/6834f8f7-a007-463c-8f1f-18c3e43fa236)
 
 9. Once you have connected all the boards, navigate to the "Home" tab
 
 10. If you have successfully connected all the boards, you should see a serial console for each on the home page
 
-![consoles](https://github.com/user-attachments/assets/f174f828-d3ac-4d35-a8e1-db0573878116)
+![consoles](https://github.com/user-attachments/assets/cf939420-7c9a-4532-b03f-6d9685c50141)
 
 
 # Uploading CAN Traffic
@@ -32,7 +32,7 @@ You can upload a log in the standard [can-utils](https://github.com/linux-can/ca
 1. Click the "Choose File" button and select the file that contains your CAN traffic.
 2. The file name will be shown next to the "Choose File" button when the file is uploaded.
 
-![upload_file](https://github.com/user-attachments/assets/c06cecb6-302d-4776-91bd-f35927d667e3)
+![upload_file](https://github.com/user-attachments/assets/d868de3c-59b2-442c-abe1-0a72ccec397b)
 
 # Setting CAN ID Filters
 Each CANBed RP2040 board has 6 hardware filters. This means they can be configured to filter up to 6 individual CAN IDs. You can select the IDs that you want each board to receive. If you do not select any IDs for a board, it will receive all messages. If you know what IDs correspond to a certain component, you can have one of the boards represent that component and only process messages with those IDs. For example, if you knew that the id `0x5B0` corresponded to the Instrument Cluster, you could name one of your boards "Cluster" and set the filter to `0x5B0`.
