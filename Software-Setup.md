@@ -1,5 +1,5 @@
 # Software Structure
-Two main pieces of software are needed to run the CANBench testbed: the code that runs on the CANBed RP2040 development boards, and the user interface which is a web dashboard. The CANBed RP2040 development boards are programmed through the Arduino IDE. The following instructions are for Debian-Based Linux distrobutions.
+Two main pieces of software are needed to run the CANBench testbed: the code that runs on the CANBed RP2040 development boards, and the user interface which is a web dashboard. The CANBed RP2040 development boards are programmed through the Arduino IDE. The following instructions are for Debian-Based Linux distributions.
 
 # Step 1: Clone the Repository
 ```bash
@@ -30,7 +30,8 @@ cd CAN-Testbed
 3. Select the port of the board you are flashing
 > Note: It may be helpful to connect one board at a time to ensure that you have selected the correct port.
 
-![select_port](https://github.com/user-attachments/assets/78842718-39cb-4e2e-bc05-e28d6e69a604)
+![select_port](https://github.com/user-attachments/assets/73c5d4a7-4bb9-4e5f-8d3e-9409418527ed)
+
 
 4. Click the "Upload" arrow in the top bar
 > Note: It will take a few seconds for the code to compile and upload. You should see the blue LED on the CANBed board flash 6 times when it has booted.
@@ -49,6 +50,8 @@ cd CAN-Testbed
 5. Run `sudo python3 backend.py`
 > Note: It is necessary to run the backend with `sudo` to give the application permission to configure the CANable adapter.
 
+![image](https://github.com/user-attachments/assets/cba67b0b-a691-47a8-8f51-6860d462cc08)
+
 # Step 5: Set up the Web Dashboard
 1. Install Node.js and npm if you don't already have them installed. Follow the instructions [here](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
 2. Open a terminal and change directory to the cloned `CAN-Testbed` repository
@@ -56,3 +59,6 @@ cd CAN-Testbed
 4. Run `npm install` to install all the required packages
 5. Run `npm run dev` to start the web dashboard
 6. The dashboard can now be accessed at http://localhost:5173/
+
+![frontend](https://github.com/user-attachments/assets/82c779c6-74f3-4780-beba-a2de7b91721b)
+
