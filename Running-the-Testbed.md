@@ -48,6 +48,12 @@ Once you have uploaded the CAN dump to the Sender and uploaded ID filters to the
 
 ![received](https://github.com/user-attachments/assets/f30ec27d-2028-44db-bf68-05550aed33b9)
 
+# Ignoring IDs
+If you are connecting a real component to the testbed, it will likely transmit CAN messages of its own. This can cause many "unexpected" messages to be displayed as they will not be in the log file that you are replaying. If a component sends messages with certain IDs, you may want to ignore them by following the steps below.
+1. Click on the "Ignore IDs" button. Enter the IDs you would like to ignore in hexadecimal format (eg. 5B0)
+2. You may want to save presets of IDs to ignore for different components. Enter a name for the set (eg. Instrument Cluster) and save. This set can now be recalled in the future by clicking on the "Instrument Cluster" button.
+3. Click "Upload". These IDs will now be ignored by all the boards.
+
 # Testing an Attack
 1. Choose one of the boards to be the "attacker"
 2. Click the "Configure Attack" button under that board
