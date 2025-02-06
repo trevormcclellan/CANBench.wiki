@@ -68,11 +68,11 @@ If you are connecting a real component to the testbed, it will likely transmit C
 ![replay_msgs](https://github.com/user-attachments/assets/80eefe2f-5428-4788-be7a-f67e52a5b7b6)
 
 # Writing Firmware for Custom Mitigations
-The Arduino code can be modified to test different mitigations. Both the `sender.ino` and `CANBed.ino` files have a placeholder function called transformData that can be used to transform data before it is sent (for `sender.ino`) or before it is processed (for `CANBed.ino`).
+The Arduino code can be modified to test different mitigations. The `CANBed.ino` file has a placeholder function called transformData that can be used to transform data before it is processed.
 ```c
 void transformData(unsigned char *transformedData, unsigned char *data, int dataLength)
 {
-  // Add code here to transform the data before sending
+  // Add code here to transform the data before processing
   for (int i = 0; i < dataLength; i++)
   {
     transformedData[i] = data[i];
@@ -80,23 +80,7 @@ void transformData(unsigned char *transformedData, unsigned char *data, int data
 }
 ```
 As an example, encryption and decryption using the `ChaCha20` algorithm was implemented in the `sender_encryption.ino` and `CANBed_encryption.ino` files in the `rp2040` directory of this repository. You can flash these files using the methods found in the [Software Setup](https://github.com/trevormcclellan/CAN-Testbed/wiki/Software-Setup) portion of the Wiki to try them out.
-For example, here is a snippet from `sender_encryption.ino` showing how the `transformData` function is used to encrypt data before sending it:
-```c
-void encryptData(unsigned char *encryptedData, unsigned char *data, int dataLength)
-{
-    chacha.setKey(key, 32);
-    chacha.setIV(nonce, 12);
-    chacha.encrypt(encryptedData, data, dataLength);
-}
-
-void transformData(unsigned char *transformedData, unsigned char *data, int dataLength)
-{
-    // Add code here to transform the data before sending
-    encryptData(transformedData, data, dataLength);
-}
-```
-
-and from the `CANBed_encryption.ino` file showing how the `transformData` function is used to decrypt data before processing it:
+For example, here is a snippet from the `CANBed_encryption.ino` file showing how the `transformData` function is used to decrypt data before processing it:
 ```c
 void decryptData(unsigned char *decryptedData, unsigned char *data, int dataLength)
 {
@@ -111,4 +95,13 @@ void transformData(unsigned char *transformedData, unsigned char *data, int data
     decryptData(transformedData, data, dataLength);
 }
 ```
-
+The `backend.py` file can be modified to transform data before sending. There is a similar `transformData` function. Here is an example from the `backend_encryption.py` file showing how the `transformData` function is used to encrypt data before it is sent:
+```python
+def transform_data(data):
+    """
+    Encrypt the data using ChaCha20.
+    """
+    cipher = ChaCha20.new(key=key, nonce=nonce)
+    encrypted_data = cipher.encrypt(data)
+    return encrypted_data
+```
