@@ -40,5 +40,12 @@ The CANBed Development boards come with several components that can be soldered 
 6. Connect the USB Hub's USB cable to your computer
 <img src=https://github.com/user-attachments/assets/4544ff89-c68f-46da-9af9-2a347893f972 width="700">
 
+# Connecting the CANable Adapter
+1. Open the screw terminals marked CANH and CANL on the CANable adapter and the first board in the chain.
+2. Connect the CANable CANH and CANL terminals to the board's CANH and CANL terminals.
+3. Make sure the connection is tight.
+4. Plug the CANable adapter into the USB hub
+> Note: It might be more convenient to use a USB extension cable to connect the CANable adapter to the USB hub
+
 # (Optional) Board Holder
 You can create a holder to neatly arrange all the boards. A 9-board holder was designed and 3D Printed for the development of the testbed. This holder can be downloaded [here](https://github.com/trevormcclellan/CAN-Testbed/blob/main/CANBench_holder.stl).
