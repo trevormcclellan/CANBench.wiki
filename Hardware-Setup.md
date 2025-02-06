@@ -20,7 +20,7 @@ The CANBed Development boards come with several components that can be soldered 
 2. Solder all 4 pins to the board. Do this for all 9 boards. 
 > Note: These will be used to connect all the boards to the CAN bus.
 
-<img src=https://github.com/user-attachments/assets/25cd4cd7-e6e8-4f4d-a710-ba110b2bb98f width="500">
+<img src=https://github.com/user-attachments/assets/0286f878-da9f-4744-9c43-889a1431ba04 width="500">
 
 ## Attaching the 120Ω Terminal Resistor Switch
 > You only need to do this on one board.
@@ -28,9 +28,11 @@ The CANBed Development boards come with several components that can be soldered 
 2. Solder all 6 pins to the board. 
 3. Slide the switch toward the edge of the board to enable the 120Ω terminal resistor. 
 > Note: CAN bus uses a 120Ω terminal resistor at each end to ensure signal integrity and proper operation of the network.
-<img src=https://github.com/user-attachments/assets/bfe75aa5-94f2-4fa4-b05c-62f661d8a3cf width="500">
+
+<img src=https://github.com/user-attachments/assets/76344d4e-d9bb-4742-bb46-79aa616eeea0 width="500">
 
 # Connecting the Boards
+
 1. Open the screw terminals marked CANH and CANL on each board. These are the CAN High and CAN Low connections. 
 2. Connect all 9 boards in a chain, ensuring that the board with the switch is the last in the chain. 
 > Note: It is best to use two different colors of wire for the CAN High and CAN Low connections to ensure that they are not mixed up. The standard is to use yellow for CAN High and green for CAN Low. 
@@ -38,7 +40,7 @@ The CANBed Development boards come with several components that can be soldered 
 4. Connect a Micro USB cable from each board to the USB hub
 5. Plug in the USB Hub's power adapter
 6. Connect the USB Hub's USB cable to your computer
-<img src=https://github.com/user-attachments/assets/4544ff89-c68f-46da-9af9-2a347893f972 width="700">
+<img src=https://github.com/user-attachments/assets/f0e497c2-523d-4288-9981-c91a5bf66bf0 width="700">
 
 # Connecting the CANable Adapter
 1. Open the screw terminals marked CANH and CANL on the CANable adapter and the first board in the chain.
