@@ -3,22 +3,20 @@ Once you have completed the hardware and software setup, you can start using the
 # Connecting Boards to the Dashboard
 1. Naviagte to http://localhost:5137 (or the IP address of the computer the dashboard is running on if you would like to control it from a different device).
 2. Click on the "Connect Device" link
-3. Enter "Sender" for the name of the device
-4. Connect or power on the board that you designated as the "Sender"
+3. Enter a name for the first device
+4. Connect or power on the first board
 > Note: Again, it is easiest to connect one board at a time
 5. Click the "Add Device" button
 
-![add_sender](https://github.com/user-attachments/assets/dfa2022c-0f53-429c-930e-924703b96233)
-
-6. A window will pop up asking which serial port you would like to connect. If you only have one board connected, there will only be one option. Select the port of the "Sender" board and click "Connect"
+6. A window will pop up asking which serial port you would like to connect. The port will most likely be named "PicoArduino". If you only have one board connected, there will only be one option with this name. Select the port of the board and click "Connect".
 
 ![ports](https://github.com/user-attachments/assets/59cbcdf1-b48a-45ab-8731-e1fb4dd5f5aa)
 
-7. The "Sender" is now added. 
+7. The board is now added. 
 > Note: You can click the "Identify" button for any of the connected ports. This will blink the LED 6 times to indicate which board corresponds to that port.
 
 8. Connect and add the remaining boards one at a time. You do not have to disconnect or power off boards once added. Previously added ports will show up as "Paired". When you go to add the next board, select the port that does not say "Paired". Give each board a unique name.
-> Note: Other than the "Sender" board, the names are for your reference only. You can name the remaining boards whatever you like.
+> Note: The names are for your reference only. You can name the boards whatever you like.
 
 ![second](https://github.com/user-attachments/assets/9541d6c9-b3dd-4c6c-9e1f-a544081817e7)
 
@@ -35,11 +33,6 @@ You can upload a log in the standard [can-utils](https://github.com/linux-can/ca
 2. The file name will be shown next to the "Choose File" button when the file is uploaded.
 
 ![upload_file](https://github.com/user-attachments/assets/c06cecb6-302d-4776-91bd-f35927d667e3)
-
-3. Click the "Upload Dump to Sender" button. The CAN messages will be uploaded to the "Sender" board to replay when the simulation is started.
-> Note: You can scroll down to the "Sender" Console to see the output from the sender board. At the bottom, it should say "Upload finished" if the CAN traffic was uploaded successfully.
-
-![sender_console](https://github.com/user-attachments/assets/ffffc21d-ee78-4d26-8711-16d92c2020f3)
 
 # Setting CAN ID Filters
 Each CANBed RP2040 board has 6 hardware filters. This means they can be configured to filter up to 6 individual CAN IDs. You can select the IDs that you want each board to receive. If you do not select any IDs for a board, it will receive all messages. If you know what IDs correspond to a certain component, you can have one of the boards represent that component and only process messages with those IDs. For example, if you knew that the id `0x5B0` corresponded to the Instrument Cluster, you could name one of your boards "Cluster" and set the filter to `0x5B0`.
