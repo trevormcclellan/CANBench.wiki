@@ -1,7 +1,7 @@
 Once you have completed the hardware and software setup, you can start using the frontend to manage the simulation!
 
 # Connecting Boards to the Dashboard
-1. Naviagte to http://localhost:5137 (or the IP address of the computer the dashboard is running on if you would like to control it from a different device).
+1. Naviagte to http://localhost:5173 (or the IP address of the computer the dashboard is running on if you would like to control it from a different device).
 2. Click on the "Connect Device" link
 3. Enter a name for the first device
 4. Connect or power on the first board
