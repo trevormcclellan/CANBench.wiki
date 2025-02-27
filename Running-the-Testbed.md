@@ -24,7 +24,7 @@ Once you have completed the hardware and software setup, you can start using the
 
 10. If you have successfully connected all the boards, you should see a serial console for each on the home page
 
-![consoles](https://github.com/user-attachments/assets/cf939420-7c9a-4532-b03f-6d9685c50141)
+![consoles](https://github.com/user-attachments/assets/61bb9816-4b9d-4a3a-b50e-990e8f518c1c)
 
 
 # Uploading CAN Traffic
@@ -32,21 +32,23 @@ You can upload a log in the standard [can-utils](https://github.com/linux-can/ca
 1. Click the "Choose File" button and select the file that contains your CAN traffic.
 2. The file name will be shown next to the "Choose File" button when the file is uploaded.
 
-![upload_file](https://github.com/user-attachments/assets/d868de3c-59b2-442c-abe1-0a72ccec397b)
+![upload_file](https://github.com/user-attachments/assets/b5b564d1-3343-48ab-95f0-c8a259394c0d)
 
 # Setting CAN ID Filters
 Each CANBed RP2040 board has 6 hardware filters. This means they can be configured to filter up to 6 individual CAN IDs. You can select the IDs that you want each board to receive. If you do not select any IDs for a board, it will receive all messages. If you know what IDs correspond to a certain component, you can have one of the boards represent that component and only process messages with those IDs. For example, if you knew that the id `0x5B0` corresponded to the Instrument Cluster, you could name one of your boards "Cluster" and set the filter to `0x5B0`.
 1. Use the dropdown menu under each console to select IDs to filter on that board. The dropdown will show each ID that was found in the CAN dump
 2. Once you have selected the IDs for each board that you want to filter, click the "Upload IDs to ECUs" button. This will set up the hardware filters on each board. It will also display all the messages that each board should receive. When the simulation is started, these messages will be checked off as they are received. 
 
-![filters](https://github.com/user-attachments/assets/1e154a55-a5bb-4e09-b405-d3533bd86ed5)
+> Note: You can click "Show Console" to view the serial console for debugging
+
+![filters](https://github.com/user-attachments/assets/cf61dbb2-efb8-49a8-9cf1-048b2c830a4f)
 
 # Run the Simulation
 Once you have uploaded the CAN dump to the Sender and uploaded ID filters to the ECUs, you are ready to run the simulation.
 1. Click the "Start Simulation" button at the top of the page.
 2. As messages are received, a checkmark (✔️) will appear next to them. If a message is not received, it will not have a checkmark. If an unexpected message was received (one that was not in the CAN dump or one that didn't match the ID filters), it will have an exclamation (❗) next to it. This can be useful for testing attacks because it allows you to see if the attack successfully injected a message or prevented a message from being received. Also, next to each received message is a time in milliseconds. This is the amount of time from the beginning of the simulation that the message was reported as received by the board.
 
-![received](https://github.com/user-attachments/assets/f30ec27d-2028-44db-bf68-05550aed33b9)
+![received](https://github.com/user-attachments/assets/70226509-ba6d-4b74-bd44-d249fc77538c)
 
 # Ignoring IDs
 If you are connecting a real component to the testbed, it will likely transmit CAN messages of its own. This can cause many "unexpected" messages to be displayed as they will not be in the log file that you are replaying. If a component sends messages with certain IDs, you may want to ignore them by following the steps below.
@@ -58,13 +60,13 @@ If you are connecting a real component to the testbed, it will likely transmit C
 1. Choose one of the boards to be the "attacker"
 2. Click the "Configure Injection" button under that board
 3. Set the message injection parameters. These are the message to inject, the number of times to repeat that message, the interval between retransmissions, and the start time. The message is in ID#DATA format, like a message is represented in the candump log. Repeat is the number of times that message will be replayed. The interval is the amount of time in between replays if the repeat is greater than 1. The start time is the amount of time to wait after the first CAN message is received before injecting the message(s).
-4. Click the "Configure" button. You should see some output in that board's console confirming the configuration.
+4. Click the "Configure" button. If you click the "Show Console" button, you should see some output in that board's console confirming the configuration.
 
-![replay_conf](https://github.com/user-attachments/assets/f422baa7-92d8-4ca0-a3d0-2eccea8840aa)
+![replay_conf](https://github.com/user-attachments/assets/f95402ac-7511-4f0c-86bf-6d3e55aba302)
+![replay_console](https://github.com/user-attachments/assets/894e9c90-45ab-42c2-81b0-166fcbac44ae)
 
 6. Restart the simulation and look for the injected messages. They should have exclamations since they are unexpected messages.
-
-![replay_msgs](https://github.com/user-attachments/assets/80eefe2f-5428-4788-be7a-f67e52a5b7b6)
+![replay_msgs](https://github.com/user-attachments/assets/136764a7-a7cb-4e51-935a-71fbc8c4b889)
 
 # Writing Firmware for Custom Mitigations
 The Arduino code can be modified to test different mitigations. The `CANBed.ino` file has a placeholder function called transformData that can be used to transform data before it is processed.
