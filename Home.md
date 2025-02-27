@@ -8,5 +8,5 @@ Welcome to the CAN-Testbed wiki!
 * [**Software Setup**](https://github.com/trevormcclellan/CAN-Testbed/wiki/Software-Setup)
   * Setting up the CANBench Software
 
-* [**Running the Testbed**](https://github.com/trevormcclellan/CAN-Testbed/wiki/Running-the-Testbed)
+* [**Using the Testbed**](https://github.com/trevormcclellan/CAN-Testbed/wiki/Using-the-Testbed)
   * How to use the testbed, testbed functionality
