@@ -3,7 +3,8 @@ Once you have completed the hardware and software setup, you can start using the
 # Connecting Boards to the Dashboard
 1. Naviagte to http://localhost:5173 (or the IP address of the computer the dashboard is running on if you would like to control it from a different device).
 2. Click on the "Connect Device" link
-3. Enter a name for the first device
+3. Enter a name for the first board
+> Note: The names are for your reference only. You can name the boards whatever you like.
 4. Connect or power on the first board
 > Note: Again, it is easiest to connect one board at a time
 5. Click the "Add Device" button
@@ -16,7 +17,6 @@ Once you have completed the hardware and software setup, you can start using the
 > Note: You can click the "Identify" button for any of the connected ports. This will blink the LED 6 times to indicate which board corresponds to that port.
 
 8. Connect and add the remaining boards one at a time. You do not have to disconnect or power off boards once added. Previously added ports will show up as "Paired". When you go to add the next board, select the port that does not say "Paired". Give each board a unique name.
-> Note: The names are for your reference only. You can name the boards whatever you like.
 
 ![second](https://github.com/user-attachments/assets/6834f8f7-a007-463c-8f1f-18c3e43fa236)
 
