@@ -47,7 +47,10 @@ The CANBed Development boards come with several components that can be soldered 
 2. Connect the CANable CANH and CANL terminals to the board's CANH and CANL terminals.
 3. Make sure the connection is tight.
 4. Plug the CANable adapter into the USB hub
+5. Push the "R120" switch down to enable the 120Ω resistor
 > Note: It might be more convenient to use a USB extension cable to connect the CANable adapter to the USB hub
+<img src=https://github.com/user-attachments/assets/370deb77-69d2-47f3-89ad-0fc5d1245b95 width="500">
+
 
 # (Optional) Board Holder
 You can create a holder to neatly arrange all the boards. A 9-board holder was designed and 3D Printed for the development of the testbed. This holder can be downloaded [here](https://github.com/trevormcclellan/CAN-Testbed/blob/main/CANBench_holder.stl).
