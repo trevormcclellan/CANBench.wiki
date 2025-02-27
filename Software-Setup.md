@@ -8,7 +8,7 @@ cd CAN-Testbed
 ```
 
 # Step 2: Install the Arduino IDE and Libraries
-1. Follow the instructions from the CANBed RP2040 Documentation in the "Getting Started with Arduino IDE" section [here](https://docs.longan-labs.cc/1030018/#getting-started-with-arduino-ide).
+1. Follow the instructions from the CANBed RP2040 Documentation in the "Getting Started with Arduino IDE" section [here](https://docs.longan-labs.cc/1030018/#getting-started-with-arduino-ide) up to and including the "Download the install the library" section.
 2. Find the `CANBed.ino` file from the `rp2040` directory of this repository and open it in the Arduino IDE.
 3. Click Tools -> Manage Libraries in the top bar of the Arduino IDE.
 4. Search for and install the `ArduinoJson` library by Benoit Blanchon.
