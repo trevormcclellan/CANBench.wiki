@@ -2,6 +2,7 @@ Once you have completed the hardware and software setup, you can start using the
 
 # Connecting Boards to the Dashboard
 1. Naviagte to http://localhost:5173 (or the IP address of the computer the dashboard is running on if you would like to control it from a different device).
+> Note: You may need to change the port if you already have another application using port 5173
 2. Click on the "Connect Device" link
 3. Enter a name for the first board
 > Note: The names are for your reference only. You can name the boards whatever you like.
@@ -20,9 +21,11 @@ Once you have completed the hardware and software setup, you can start using the
 
 ![second](https://github.com/user-attachments/assets/6834f8f7-a007-463c-8f1f-18c3e43fa236)
 
-9. Once you have connected all the boards, navigate to the "Home" tab
+9. Make sure the CANable adapter is plugged into the computer the dashboard is running on. The adapter only needs to be powered on, it does not need to be added like the CANBed RP2040 boards do.
 
-10. If you have successfully connected all the boards, you should see a serial console for each on the home page
+10. Once you have connected all the boards, navigate to the "Home" tab
+
+11. If you have successfully connected all the boards, you should see a serial console for each on the home page
 
 ![consoles](https://github.com/user-attachments/assets/61bb9816-4b9d-4a3a-b50e-990e8f518c1c)
 
@@ -46,7 +49,7 @@ Each CANBed RP2040 board has 6 hardware filters. This means they can be configur
 # Run the Simulation
 Once you have uploaded the CAN dump to the Sender and uploaded ID filters to the ECUs, you are ready to run the simulation.
 1. Click the "Start Simulation" button at the top of the page.
-2. As messages are received, a checkmark (✔️) will appear next to them. If a message is not received, it will not have a checkmark. If an unexpected message was received (one that was not in the CAN dump or one that didn't match the ID filters), it will have an exclamation (❗) next to it. This can be useful for testing attacks because it allows you to see if the attack successfully injected a message or prevented a message from being received. Also, next to each received message is a time in milliseconds. This is the amount of time from the beginning of the simulation that the message was reported as received by the board.
+2. After the simulation is complete, a checkmark (✔️) will appear next to each message from the log file that was received. If a message is not received, it will not have a checkmark. If an unexpected message was received (one that was not in the CAN dump or one that didn't match the ID filters), it will have an exclamation (❗) next to it. This can be useful for testing attacks because it allows you to see if the attack successfully injected a message or prevented a message from being received. Also, next to each received message is a time in milliseconds. This is the amount of time from the beginning of the simulation that the message was reported as received by the board.
 
 ![received](https://github.com/user-attachments/assets/70226509-ba6d-4b74-bd44-d249fc77538c)
 
