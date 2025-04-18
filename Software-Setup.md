@@ -44,6 +44,7 @@ The easiest way to flash all the boards is to use the `flash_boards.sh` script i
 ./rp2040/flash_boards.sh ./rp2040/CANBed/CANBed.ino
 ```
 The script will instruct you to turn on all boards you want to flash and then hit Enter to continue.
+> Note: If you want to update the firmware later, make sure no other applications (including the web dashboard) are using the serial ports before running the script. If you already have the web dashboard running, you will need to close the tab.
 
 ### Alternative: Manual Firmware Flashing (Arduino IDE)
 1. Make sure the board is set to CANBed 2040 (See Step 2: Install the Arduino IDE and Libraries, instruction #6)
